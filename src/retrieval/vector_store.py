@@ -16,7 +16,9 @@ Public API
 from __future__ import annotations
 
 import logging
+import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
 
 import chromadb
@@ -99,9 +101,18 @@ class VectorStore:
     """
 
     def __init__(self, path: str = "./data/vectordb") -> None:
-        logger.info("vector_store: initialising ChromaDB at '%s'", path)
+        # Always resolve to an absolute path so that the vector store points
+        # at the exact same directory regardless of the current working
+        # directory of the calling process (pre-deploy ingest vs. API
+        # runtime may run from different working directories).
+        resolved_path = str(Path(path).resolve())
+        logger.info(
+            "vector_store: initialising ChromaDB at '%s' (resolved from '%s')",
+            resolved_path,
+            path,
+        )
         self._client = chromadb.PersistentClient(
-            path=path,
+            path=resolved_path,
             settings=ChromaSettings(anonymized_telemetry=False),
         )
         self._collection = self._client.get_or_create_collection(
