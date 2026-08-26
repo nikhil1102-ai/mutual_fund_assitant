@@ -15,6 +15,21 @@ logging.basicConfig(
     format='{"time": "%(asctime)s", "level": "%(levelname)s", "msg": "%(message)s"}'
 )
 
+from contextlib import asynccontextmanager
+import threading
+import os
+from src.ingestion.pipeline import run_pipeline
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if os.getenv("AUTO_INGEST_ON_STARTUP", "true").lower() == "true":
+        logging.info("Starting automated ingestion in the background...")
+        # Start ingestion in a separate thread so it doesn't block the server startup
+        t = threading.Thread(target=run_pipeline, kwargs={"dry_run": False, "force_refresh": False})
+        t.daemon = True
+        t.start()
+    yield
+
 app = FastAPI(
     title="Mutual Fund FAQ Assistant",
     version="1.0.0",
@@ -22,6 +37,7 @@ app = FastAPI(
         "Facts-only RAG-based FAQ assistant for 10 ICICI Prudential and "
         "Nippon India mutual fund schemes."
     ),
+    lifespan=lifespan
 )
 
 # API routes
