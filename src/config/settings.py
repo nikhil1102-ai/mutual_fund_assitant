@@ -2,6 +2,7 @@
 settings.py — Application-wide configuration via pydantic-settings.
 All values can be overridden by environment variables or a .env file.
 """
+import os
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -22,7 +23,7 @@ class Settings(BaseSettings):
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
 
     # ── Vector Store ─────────────────────────────────────────────────────────
-    vector_db_path: str = "./data/vectordb"
+    vector_db_path: str = "/app/data/vectordb"
     vector_db_top_k: int = 6
     relevance_threshold: float = 0.40
 
