@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI):
     if os.getenv("AUTO_INGEST_ON_STARTUP", "true").lower() == "true":
         logging.info("Starting automated ingestion in the background...")
         # Start ingestion in a separate thread so it doesn't block the server startup
-        t = threading.Thread(target=run_pipeline, kwargs={"dry_run": False, "force_refresh": False})
+        t = threading.Thread(target=run_pipeline, kwargs={"dry_run": False, "force_refresh": True})
         t.daemon = True
         t.start()
     yield
