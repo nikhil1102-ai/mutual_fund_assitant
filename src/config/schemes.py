@@ -47,6 +47,8 @@ SCHEME_REGISTRY: Dict[str, SchemeDefinition] = {
             "ICICI Prudential Flexicap",
             "ICICI Flexi Cap",
             "ICICI Flexi-Cap",
+            "ICICI flexicap",
+            "icici flexi cap"
         ],
     ),
     "icici-multicap": SchemeDefinition(
@@ -60,29 +62,7 @@ SCHEME_REGISTRY: Dict[str, SchemeDefinition] = {
             "ICICI Prudential Multicap",
         ],
     ),
-    "icici-nifty-largemidcap-250": SchemeDefinition(
-        canonical_name="ICICI Prudential Nifty LargeMidcap 250 Index Fund – Direct Growth",
-        amc_name="ICICI Prudential Mutual Fund",
-        identifier="icici-nifty-largemidcap-250",
-        groww_url="https://groww.in/mutual-funds/icici-prudential-nifty-500-index-fund-direct-growth",
-        aliases=[
-            "ICICI LargeMidcap 250",
-            "ICICI Nifty LargeMidcap",
-            "ICICI Prudential LargeMidcap 250",
-            "ICICI Nifty LargeMidcap 250",
-        ],
-    ),
-    "icici-balanced-hybrid": SchemeDefinition(
-        canonical_name="ICICI Prudential Balanced Hybrid Fund – Direct Growth",
-        amc_name="ICICI Prudential Mutual Fund",
-        identifier="icici-balanced-hybrid",
-        groww_url="https://groww.in/mutual-funds/icici-prudential-balanced-hybrid-fund-direct-growth",
-        aliases=[
-            "ICICI Balanced Hybrid",
-            "ICICI Pru Balanced",
-            "ICICI Prudential Balanced Hybrid",
-        ],
-    ),
+
 
     # ── Nippon India Mutual Fund ──────────────────────────────────────────────
     "nippon-large-cap": SchemeDefinition(
@@ -105,41 +85,7 @@ SCHEME_REGISTRY: Dict[str, SchemeDefinition] = {
             "Nippon India Flexi Cap",
         ],
     ),
-    "nippon-tax-saver-elss": SchemeDefinition(
-        canonical_name="Nippon India Tax Saver ELSS Fund – Direct Growth",
-        amc_name="Nippon India Mutual Fund",
-        identifier="nippon-tax-saver-elss",
-        groww_url="https://groww.in/mutual-funds/nippon-india-elss-tax-saver-fund-direct-growth",
-        aliases=[
-            "Nippon ELSS",
-            "Nippon Tax Saver",
-            "Nippon India ELSS",
-            "Nippon India Tax Saver",
-        ],
-    ),
-    "nippon-nifty-smallcap-250": SchemeDefinition(
-        canonical_name="Nippon India Nifty Smallcap 250 Index Fund – Direct Growth",
-        amc_name="Nippon India Mutual Fund",
-        identifier="nippon-nifty-smallcap-250",
-        groww_url="https://groww.in/mutual-funds/nippon-india-nifty-smallcap-250-index-fund-direct-growth",
-        aliases=[
-            "Nippon Smallcap 250",
-            "Nippon Nifty Smallcap",
-            "Nippon India Smallcap 250",
-        ],
-    ),
-    "nippon-nifty-500-momentum-50": SchemeDefinition(
-        canonical_name="Nippon India Nifty 500 Momentum 50 Index Fund – Direct Growth",
-        amc_name="Nippon India Mutual Fund",
-        identifier="nippon-nifty-500-momentum-50",
-        groww_url="https://groww.in/mutual-funds/nippon-india-nifty-500-momentum-50-index-fund-direct-growth",
-        aliases=[
-            "Nippon Momentum 50",
-            "Nippon 500 Momentum",
-            "Nippon India Momentum 50",
-            "Nippon Nifty 500 Momentum",
-        ],
-    ),
+
     "nippon-multicap": SchemeDefinition(
         canonical_name="Nippon India Multi Cap Fund – Direct Growth",
         amc_name="Nippon India Mutual Fund",
